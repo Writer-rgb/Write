@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WriteHire | Premium Freelance Writing Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2575fc;
+            --secondary: #6a11cb;
+            --accent: #00d2ff;
+            --dark: #2c3e50;
+            --success: #27ae60;
+            --danger: #e74c3c;
+            --light: #f8f9fa;
+            --gold: #f1c40f;
+        }
+
+        body { 
+            font-family: 'Inter', 'Segoe UI', Roboto, sans-serif; 
+            line-height: 1.6; 
+            margin: 0; 
+            color: #444; 
+            background: #f0f2f5;
+            min-height: 100vh;
+        }
+
+        header { 
+            background: linear-gradient(to right, var(--secondary), var(--primary));
+            color: #fff; 
+            padding: 2rem 0; 
+            text-align: center; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .logout-btn {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 1px solid white;
+            padding: 5px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            display: none;
+        }
+
+        .container { width: 95%; max-width: 1100px; margin: auto; overflow: hidden; padding: 20px; }
+        
+        /* Sections */
+        .registration-section, .dashboard-section, .instructions-section, .payment-section, .wallet-section, .login-section { 
+            background: white; 
+            padding: 40px; 
+            border-radius: 15px; 
+            margin-top: 20px; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            display: none;
+        }
+
+        #landing-page { display: block; }
+
+        .hero { 
+            background: white; 
+            padding: 4rem 1rem; 
+            text-align: center; 
+            margin-bottom: 2rem;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0% 100%);
+        }
+
+        /* Buttons */
+        .btn { 
+            background: linear-gradient(to right, var(--primary), var(--secondary)); 
+            color: #fff; padding: 12px 25px; 
+            text-decoration: none; border-radius: 8px; 
+            cursor: pointer; border: none; font-size: 1rem; font-weight: 600;
+            transition: all 0.3s ease; display: inline-block;
+        }
+        .btn:hover { opacity: 0.9; transform: translateY(-1px); }
+        .btn-success { background: var(--success); }
+        .btn-danger { background: var(--danger); }
+        .btn-outline { background: transparent; color: var(--primary); border: 1px solid var(--primary); margin-bottom: 20px; padding: 8px 15px; font-size: 0.9rem; }
+
+        /* Wallet & Stats Cards */
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px; }
+        .stat-card { background: var(--light); padding: 20px; border-radius: 12px; border-bottom: 4px solid var(--primary); text-align: center; }
+        .stat-card i { font-size: 1.5rem; color: var(--primary); margin-bottom: 10px; }
+        .stat-value { font-size: 1.8rem; font-weight: 800; display: block; color: var(--dark); }
+        .stat-label { font-size: 0.85rem; color: #777; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* Instructions Grid */
+        .instructions-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 25px; }
+        .instruction-step { display: flex; align-items: center; padding: 12px; background: #f9f9f9; border-radius: 8px; font-size: 0.9rem; }
+        .step-num { background: var(--primary); color: white; border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; margin-right: 10px; flex-shrink: 0; font-size: 0.7rem; }
+
+        /* Forms */
+        .form-group { margin-bottom: 15px; text-align: left; }
+        label { display: block; font-weight: 600; margin-bottom: 5px; font-size: 0.9rem; }
+        input, select { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
+
+        /* Job Cards */
+        .job-card { background: #fff; padding: 20px; border-radius: 10px; border: 1px solid #eee; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; transition: 0.3s; }
+        .job-card:hover { border-color: var(--primary); box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+
+        /* Tab Navigation */
+        .tab-nav { display: flex; gap: 10px; margin-bottom: 25px; border-bottom: 1px solid #ddd; padding-bottom: 10px; }
+        .tab-link { cursor: pointer; padding: 10px 20px; font-weight: 600; color: #777; transition: 0.3s; }
+        .tab-link.active { color: var(--primary); border-bottom: 3px solid var(--primary); }
+
+        /* New Sections Styles */
+        .video-box { background: #fee2e2; padding: 15px; border-radius: 8px; margin-top: 20px; border: 1px solid #f87171; text-align: center; }
+        .demo-section { margin-top: 30px; border-top: 2px solid #eee; padding-top: 20px; }
+        .demo-badge { background: var(--gold); color: #000; padding: 3px 8px; border-radius: 4px; font-size: 0.7rem; font-weight: bold; margin-bottom: 5px; display: inline-block; }
+
+        footer { text-align: center; padding: 40px; background: var(--dark); color: white; margin-top: 50px; }
+
+        @media (max-width: 768px) { .instructions-grid { grid-template-columns: 1fr; } .job-card { flex-direction: column; text-align: center; gap: 15px; } }
+    </style>
+</head>
+<body>
+
+    <header>
+        <button id="logoutBtn" class="logout-btn" onclick="logout()">Logout <i class="fas fa-sign-out-alt"></i></button>
+        <i class="fas fa-pen-fancy fa-3x"></i>
+        <h1>WriteHire</h1>
+        <p>Premium Freelance Editorial Portal</p>
+    </header>
+
+    <div id="landing-page">
+        <section class="hero">
+            <h2 style="font-size: 2.5rem;">The Best Gigs. The Best Rates.</h2>
+            <p style="font-size: 1.1rem; max-width: 600px; margin: auto;">Access an exclusive marketplace of high-tier writing opportunities. Verified professionals only.</p>
+            <br>
+            <button onclick="checkAuth('register')" class="btn">Get Started Now</button>
+            <p><a href="#" onclick="showSection('login-section')" style="color: var(--primary); font-weight: 600;">Already have an account? Login</a></p>
+        </section>
+    </div>
+
+    <div class="container">
+        <section id="login-section" class="login-section">
+            <button class="btn btn-outline" onclick="showSection('landing-page')"><i class="fas fa-arrow-left"></i> Back</button>
+            <h2 style="text-align: center;"><i class="fas fa-sign-in-alt"></i> Writer Login</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>M-PESA Phone Number</label>
+                    <input type="tel" id="loginPhone" placeholder="07XXXXXXXX" required>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Access Dashboard</button>
+            </form>
+        </section>
+
+        <section id="register" class="registration-section">
+            <button class="btn btn-outline" onclick="showSection('landing-page')"><i class="fas fa-arrow-left"></i> Back</button>
+            <h2 style="text-align: center;"><i class="fas fa-user-plus"></i> Create Writer Profile</h2>
+            <form id="registrationForm">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="name" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label>M-PESA Phone Number</label>
+                    <input type="tel" id="phone" placeholder="07XXXXXXXX" required>
+                </div>
+                <div class="form-group">
+                    <label>National ID Number</label>
+                    <input type="text" id="id_number" placeholder="Enter ID" required>
+                </div>
+                <div class="form-group">
+                    <label>Which device are you using?</label>
+                    <select id="device_type" required>
+                        <option value="">Select Device...</option>
+                        <option value="Phone">Smartphone (Android/iOS)</option>
+                        <option value="Tablet">Tablet</option>
+                        <option value="Desktop">Desktop / Laptop</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Do you have a VPN installed?</label>
+                    <select id="has_vpn" required>
+                        <option value="">Select Option...</option>
+                        <option value="Yes">Yes, I use a VPN</option>
+                        <option value="No">No, I don't have one</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn" style="width: 100%; margin-top: 10px;">Proceed to Verification</button>
+            </form>
+        </section>
+
+        <section id="instructions" class="instructions-section">
+            <button class="btn btn-outline" onclick="showSection('register')"><i class="fas fa-arrow-left"></i> Back</button>
+            <h2 style="color: var(--primary);">System Guidelines 📋</h2>
+            <p>Welcome, <span class="user-name">Writer</span>. Please review our platform protocols:</p>
+            
+            <div class="instructions-grid">
+                <div class="instruction-step"><div class="step-num">1</div>Account Security: No credential sharing.</div>
+                <div class="instruction-step"><div class="step-num">2</div>Originality: Strict 0% plagiarism policy.</div>
+                <div class="instruction-step"><div class="step-num">3</div>AI Usage: Human editing is mandatory.</div>
+                <div class="instruction-step"><div class="step-num">4</div>Deadlines: 24h grace period only.</div>
+                <div class="instruction-step"><div class="step-num">5</div>Communication: Use internal chat only.</div>
+                <div class="instruction-step"><div class="step-num">6</div>Formatting: Follow the H-tag structure.</div>
+                <div class="instruction-step"><div class="step-num">7</div>Grammar: Peer-reviewed quality required.</div>
+                <div class="instruction-step"><div class="step-num">8</div>Revisions: 2 rounds included per task.</div>
+                <div class="instruction-step"><div class="step-num">9</div>Payment: Auto-processed every Friday.</div>
+                <div class="instruction-step"><div class="step-num">10</div>Task Limit: 2 active tasks max for juniors.</div>
+                <div class="instruction-step"><div class="step-num">11</div>Quality: Maintain 4.0/5.0 stars.</div>
+                <div class="instruction-step"><div class="step-num">12</div>Support: 24/7 Help Desk available.</div>
+            </div>
+
+            <div class="video-box">
+                <p><strong><i class="fab fa-youtube"></i> New to Freelance Writing?</strong></p>
+                <p>Watch our masterclass on how to write high-paying articles:</p>
+                <a href="https://www.youtube.com/results?search_query=freelance+writing+tutorial+for+beginners" target="_blank" class="btn btn-danger" style="padding: 8px 20px;">Open YouTube Tutorial</a>
+            </div>
+
+            <div class="demo-section">
+                <h3><i class="fas fa-vial"></i> Free Demo Tasks (Available Post-Activation)</h3>
+                <p style="font-size: 0.9rem; color: #666;">Preview the types of tasks waiting for you in the dashboard:</p>
+                
+                <div class="job-card" style="opacity: 0.8;">
+                    <div>
+                        <span class="demo-badge">DEMO TASK</span>
+                        <h4 style="margin:0">Product Review: iPhone 17 Pro Max</h4>
+                        <small>Tech | 500 Words</small>
+                    </div>
+                    <div><span style="color:var(--success); font-weight:700;">KES 1,250.00</span></div>
+                </div>
+
+                <div class="job-card" style="opacity: 0.8;">
+                    <div>
+                        <span class="demo-badge">DEMO TASK</span>
+                        <h4 style="margin:0">Healthy Eating for Digital Nomads</h4>
+                        <small>Health | 800 Words</small>
+                    </div>
+                    <div><span style="color:var(--success); font-weight:700;">KES 2,400.00</span></div>
+                </div>
+            </div>
+
+            <button onclick="showSection('payment-section')" class="btn btn-success" style="width: 100%; margin-top: 30px;">I Accept These Terms</button>
+        </section>
+
+        <section id="payment-section" class="payment-section">
+            <button class="btn btn-outline" onclick="showSection('instructions')"><i class="fas fa-arrow-left"></i> Back to Terms</button>
+            <h2 style="text-align: center;">Account Activation</h2>
+            <div style="background: #eef2f7; padding: 25px; border-radius: 12px; border: 1px dashed var(--primary); margin-bottom: 25px;">
+                <p><strong>Step 1:</strong> Send activation fee of <span style="color:var(--danger); font-weight:800;">KES 350</span> to M-PESA Buy Goods Till:</p>
+                <h2 style="text-align: center; color: var(--primary); font-size: 2rem;">3238647</h2>
+                <p><strong>Step 2:</strong> Forward the M-PESA message to:</p>
+                <p style="text-align: center; font-weight: bold;">onlinewriters2026@gmail.com</p>
+            </div>
+            <div class="form-group">
+                <label>Enter 4-Digit Activation Code (From Email):</label>
+                <input type="text" id="secret_code" placeholder="0000" maxlength="4">
+            </div>
+            <button id="activate-btn" class="btn" style="width: 100%;">Unlock Premium Dashboard</button>
+        </section>
+
+        <section id="dashboard" class="dashboard-section">
+            <div class="tab-nav">
+                <div class="tab-link active" onclick="switchTab('tasks')">Available Jobs</div>
+                <div class="tab-link" onclick="switchTab('wallet')">Wallet & Payouts</div>
+            </div>
+
+            <div id="tasks-content">
+                <div class="job-card">
+                    <div>
+                        <h4 style="margin:0">Crypto Market Analysis 2026</h4>
+                        <small><i class="fas fa-tag"></i> Finance | <i class="fas fa-clock"></i> 12h remaining</small>
+                    </div>
+                    <div><span style="color:var(--success); font-weight:700; margin-right:15px;">$85.00</span> <button class="btn" style="padding:8px 15px;">Apply</button></div>
+                </div>
+                <div class="job-card">
+                    <div>
+                        <h4 style="margin:0">Sustainability Blog Series</h4>
+                        <small><i class="fas fa-tag"></i> Lifestyle | <i class="fas fa-clock"></i> 48h remaining</small>
+                    </div>
+                    <div><span style="color:var(--success); font-weight:700; margin-right:15px;">$120.00</span> <button class="btn" style="padding:8px 15px;">Apply</button></div>
+                </div>
+            </div>
+
+            <div id="wallet-content" style="display:none;">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-wallet"></i>
+                        <span class="stat-value">KES 0.00</span>
+                        <span class="stat-label">Current Balance</span>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-hand-holding-usd"></i>
+                        <span class="stat-value">KES 0.00</span>
+                        <span class="stat-label">Total Withdrawn</span>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-hourglass-half"></i>
+                        <span class="stat-value">KES 0.00</span>
+                        <span class="stat-label">Pending Approval</span>
+                    </div>
+                </div>
+
+                <div style="background: var(--light); padding: 25px; border-radius: 15px;">
+                    <h3><i class="fas fa-university"></i> Request Withdrawal</h3>
+                    <div class="form-group">
+                        <label>Amount to Withdraw (KES)</label>
+                        <input type="number" placeholder="Enter amount">
+                    </div>
+                    <div class="form-group">
+                        <label>Payment Method</label>
+                        <select>
+                            <option>M-PESA (Default)</option>
+                            <option>PayPal (Global Writers)</option>
+                            <option>Bank Transfer</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-success">Initialize Payout</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 WriteHire Platforms | Secure Portal</p>
+    </footer>
+
+    <script>
+        // Check if user is already logged in on page load
+        window.onload = function() {
+            const loggedInUser = localStorage.getItem('currentUser');
+            if (loggedInUser) {
+                const user = JSON.parse(loggedInUser);
+                if(user.isActivated) {
+                    loadDashboard(user);
+                } else {
+                    showSection('payment-section');
+                }
+            }
+        };
+
+        function showSection(id) {
+            document.querySelectorAll('section, #landing-page').forEach(s => s.style.display = 'none');
+            document.getElementById(id).style.display = 'block';
+            window.scrollTo(0,0);
+        }
+
+        function checkAuth(target) {
+            if(localStorage.getItem('currentUser')) {
+                const user = JSON.parse(localStorage.getItem('currentUser'));
+                user.isActivated ? loadDashboard(user) : showSection('payment-section');
+            } else {
+                showSection(target);
+            }
+        }
+
+        // Registration Logic
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const idNum = document.getElementById('id_number').value;
+            const device = document.getElementById('device_type').value;
+            const vpn = document.getElementById('has_vpn').value;
+
+            // Check if phone already exists in "database" (localStorage)
+            const existingUsers = JSON.parse(localStorage.getItem('allUsers') || '[]');
+            if (existingUsers.find(u => u.phone === phone)) {
+                alert("An account with this phone number already exists. Please login.");
+                showSection('login-section');
+                return;
+            }
+
+            const newUser = { name, phone, idNum, device, vpn, isActivated: false };
+            existingUsers.push(newUser);
+            
+            localStorage.setItem('allUsers', JSON.stringify(existingUsers));
+            localStorage.setItem('currentUser', JSON.stringify(newUser));
+
+            document.querySelectorAll('.user-name').forEach(el => el.innerText = name);
+            showSection('instructions');
+        });
+
+        // Login Logic
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const phone = document.getElementById('loginPhone').value;
+            const users = JSON.parse(localStorage.getItem('allUsers') || '[]');
+            const user = users.find(u => u.phone === phone);
+
+            if (user) {
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                user.isActivated ? loadDashboard(user) : showSection('payment-section');
+            } else {
+                alert("Account not found. Please register first.");
+                showSection('register');
+            }
+        });
+
+        // Activation Logic
+        document.getElementById('activate-btn').addEventListener('click', function() {
+            if(document.getElementById('secret_code').value === "2345") {
+                let user = JSON.parse(localStorage.getItem('currentUser'));
+                user.isActivated = true;
+                
+                // Update in both Current and Global list
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                let users = JSON.parse(localStorage.getItem('allUsers'));
+                let idx = users.findIndex(u => u.phone === user.phone);
+                users[idx].isActivated = true;
+                localStorage.setItem('allUsers', JSON.stringify(users));
+
+                loadDashboard(user);
+            } else {
+                alert("Invalid Activation Code. Please check your email.");
+            }
+        });
+
+        function loadDashboard(user) {
+            document.querySelectorAll('.user-name').forEach(el => el.innerText = user.name);
+            document.getElementById('logoutBtn').style.display = 'block';
+            showSection('dashboard');
+        }
+
+        function logout() {
+            localStorage.removeItem('currentUser');
+            document.getElementById('logoutBtn').style.display = 'none';
+            location.reload();
+        }
+
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-link').forEach(l => l.classList.remove('active'));
+            if(tab === 'tasks') {
+                document.getElementById('tasks-content').style.display = 'block';
+                document.getElementById('wallet-content').style.display = 'none';
+                event.currentTarget.classList.add('active');
+            } else {
+                document.getElementById('tasks-content').style.display = 'none';
+                document.getElementById('wallet-content').style.display = 'block';
+                event.currentTarget.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
